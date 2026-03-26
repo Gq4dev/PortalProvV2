@@ -39,7 +39,7 @@
                         <HBox alignItems="Center" justifyContent="SpaceBetween">
                             <HBox alignItems="Center">
                                 <core:Icon src="{icon}" size="1.5rem"
-                                           class="docCardIcon {= ${status} === 'Uploaded' ? 'docCardIconSuccess' : (${status} === 'Error' ? 'docCardIconError' : 'docCardIconNeutral')} sapUiMediumMarginEnd"/>
+                                           class="docCardIcon {= ${status} === 'Uploaded' ? 'docCardIconSuccess' : (${status} === 'Error' ? 'docCardIconError' : 'docCardIconNeutral')}"/>
                                 <VBox class="docCardText">
                                     <Text text="{name}" class="textBold docCardName"/>
                                     <Text text="{= ${status} === 'Error' ? ${errorText} : ${fileTypes}}"

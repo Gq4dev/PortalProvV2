@@ -29,6 +29,12 @@ sap.ui.define([
                 case "datosBancarios":
                     oRouter.navTo("datosBancarios");
                     break;
+                case "purchaseOrders":
+                    oRouter.navTo("ordenesCompra");
+                    break;
+                case "invoices":
+                    oRouter.navTo("facturas");
+                    break;
                 default:
                     break;
             }

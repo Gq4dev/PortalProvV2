@@ -1,0 +1,119 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    controllerName="supplier.portal.controller.OrdenesCompra">
+
+    <Page showHeader="false" enableScrolling="true" class="sapUiNoContentPadding">
+        <content>
+            <VBox class="sapUiResponsiveMargin sapUiLargeMarginTop">
+
+                <!-- === HEADER === -->
+                <HBox justifyContent="SpaceBetween" alignItems="End" class="sapUiLargeMarginBottom">
+                    <VBox width="55%">
+                        <Breadcrumbs class="sapUiTinyMarginBottom">
+                            <Link text="{i18n>breadPortal}"/>
+                            <Link text="{i18n>breadProcurement}"/>
+                        </Breadcrumbs>
+                        <Title text="{i18n>poPageTitle}" level="H1" class="sectionTitle sapUiSmallMarginBottom"/>
+                        <Text text="{i18n>poPageSubtitle}" class="sectionSubtitle"/>
+                    </VBox>
+                    <HBox>
+                        <VBox class="kpiCard sapUiSmallMarginEnd">
+                            <Label text="{i18n>poTotalActive}" class="kpiLabel"/>
+                            <Title text="{/poTotalActive}" class="kpiValue kpiValuePrimary"/>
+                            <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                <core:Icon src="sap-icon://trend-up" color="#005426" size="0.75rem" class="sapUiTinyMarginEnd"/>
+                                <Text text="{i18n>poVsLastMonth}" class="kpiSubtext"/>
+                            </HBox>
+                        </VBox>
+                        <VBox class="kpiCard">
+                            <Label text="{i18n>poTotalAmount}" class="kpiLabel"/>
+                            <Title text="{/poTotalAmount}" class="kpiValue kpiValueSurface"/>
+                            <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                <core:Icon src="sap-icon://money-bills" color="#424752" size="0.75rem" class="sapUiTinyMarginEnd"/>
+                                <Text text="{i18n>poOpenAmount}" class="kpiSubtext"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </HBox>
+
+                <!-- === FILTERS === -->
+                <HBox class="formIsland sapUiMediumMarginBottom" alignItems="End" wrap="Wrap">
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="{i18n>poFilterStatus}" class="formLabel sapUiTinyMarginBottom"/>
+                        <Select id="filterStatus" selectedKey="all" change="onFilterChange" width="12rem">
+                            <core:Item key="all" text="{i18n>poFilterAll}"/>
+                            <core:Item key="Completada" text="{i18n>poStatusCompleted}"/>
+                            <core:Item key="En Proceso" text="{i18n>poStatusProcessing}"/>
+                            <core:Item key="Borrador" text="{i18n>poStatusDraft}"/>
+                            <core:Item key="Vencida" text="{i18n>poStatusOverdue}"/>
+                        </Select>
+                    </VBox>
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="{i18n>poFilterSearch}" class="formLabel sapUiTinyMarginBottom"/>
+                        <SearchField width="16rem" placeholder="{i18n>poSearchPlaceholder}" liveChange="onSearch"/>
+                    </VBox>
+                    <Button icon="sap-icon://refresh" type="Transparent" press="onResetFilters" tooltip="{i18n>poResetFilters}"/>
+                </HBox>
+
+                <!-- === PURCHASE ORDERS TABLE === -->
+                <VBox>
+                    <Panel class="roundedXL noShadow">
+                        <headerToolbar>
+                            <Toolbar>
+                                <Title text="{i18n>poTableTitle}" level="H4" class="textBold"/>
+                                <ToolbarSpacer/>
+                                <Button icon="sap-icon://excel-attachment" type="Transparent" tooltip="{i18n>poExport}"/>
+                            </Toolbar>
+                        </headerToolbar>
+                        <Table id="poTable" items="{/purchaseOrders}" class="tonalTable" sticky="ColumnHeaders"
+                               noDataText="{i18n>poNoData}">
+                            <columns>
+                                <Column width="25%"><Text text="{i18n>colPoNumber}"/></Column>
+                                <Column width="15%"><Text text="{i18n>colStatus}"/></Column>
+                                <Column width="15%"><Text text="{i18n>colDate}"/></Column>
+                                <Column width="15%" hAlign="End"><Text text="{i18n>colAmount}"/></Column>
+                                <Column width="15%"><Text text="{i18n>poColDelivery}"/></Column>
+                                <Column width="15%" hAlign="Center"><Text text="{i18n>poColActions}"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Active" press="onPODetail">
+                                    <cells>
+                                        <VBox>
+                                            <Text text="{poNumber}" class="textBold"/>
+                                            <Label text="{description}" class="textSecondary"/>
+                                        </VBox>
+                                        <ObjectStatus text="{status}" state="{statusState}" inverted="false"/>
+                                        <Text text="{date}" class="textSecondary"/>
+                                        <Text text="{amount}" class="textBold"/>
+                                        <Text text="{deliveryDate}" class="textSecondary"/>
+                                        <HBox justifyContent="Center">
+                                            <Button icon="sap-icon://detail-view" type="Transparent"
+                                                    tooltip="{i18n>poViewDetail}" press="onPODetail"/>
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                        <Toolbar class="sapUiTinyMarginTop">
+                            <Text text="{/poTableInfo}" class="textSecondary"/>
+                            <ToolbarSpacer/>
+                        </Toolbar>
+                    </Panel>
+                </VBox>
+
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar class="footerToolbar">
+                <Label text="{i18n>copyright}" class="footerLabel"/>
+                <ToolbarSpacer/>
+            </Toolbar>
+        </footer>
+    </Page>
+
+</mvc:View>

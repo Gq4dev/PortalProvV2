@@ -1,0 +1,213 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    controllerName="supplier.portal.controller.Facturas">
+
+    <Page showHeader="false" enableScrolling="true" class="sapUiNoContentPadding">
+        <content>
+            <VBox class="sapUiResponsiveMargin sapUiLargeMarginTop">
+
+                <!-- === HEADER === -->
+                <HBox justifyContent="SpaceBetween" alignItems="End" class="sapUiLargeMarginBottom">
+                    <VBox width="50%">
+                        <Breadcrumbs class="sapUiTinyMarginBottom">
+                            <Link text="{i18n>breadPortal}"/>
+                            <Link text="{i18n>breadFinancialMgmt}"/>
+                            <Link text="{i18n>navInvoices}" class="textPrimary"/>
+                        </Breadcrumbs>
+                        <Title text="{i18n>invPageTitle}" level="H1" class="sectionTitle sapUiSmallMarginBottom"/>
+                        <Text text="{i18n>invPageSubtitle}" class="sectionSubtitle"/>
+                    </VBox>
+                    <HBox>
+                        <VBox class="kpiCard sapUiSmallMarginEnd">
+                            <Label text="{i18n>invTotalPending}" class="kpiLabel"/>
+                            <Title text="{/invTotalPendingAmount}" class="kpiValue kpiValuePrimary"/>
+                            <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                <core:Icon src="sap-icon://trend-up" color="#005426" size="0.75rem" class="sapUiTinyMarginEnd"/>
+                                <Text text="{i18n>invVsLastMonth}" class="kpiSubtext"/>
+                            </HBox>
+                        </VBox>
+                        <VBox class="kpiCard">
+                            <Label text="{i18n>invDueSoon}" class="kpiLabel"/>
+                            <Title text="{/invDueSoonAmount}" class="kpiValue kpiValueSurface"/>
+                            <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                <core:Icon src="sap-icon://alert" color="#ba1a1a" size="0.75rem" class="sapUiTinyMarginEnd"/>
+                                <Text text="{i18n>invDueSoonCount}" class="kpiSubtext"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </HBox>
+
+                <!-- === TABS === -->
+                <IconTabBar id="invTabBar" selectedKey="list" select="onTabSelect" class="sapUiSmallMarginBottom"
+                            headerMode="Inline" stretchContentHeight="false">
+
+                    <!-- TAB 1: Mis Facturas -->
+                    <items>
+                        <IconTabFilter key="list" text="{i18n>invTabMyInvoices}" icon="sap-icon://list">
+                            <l:Grid defaultSpan="L8 M12 S12" hSpacing="1" vSpacing="1">
+
+                                <!-- LEFT: Invoice Table -->
+                                <VBox>
+                                    <Panel class="roundedXL noShadow">
+                                        <headerToolbar>
+                                            <Toolbar>
+                                                <Title text="{i18n>invRecentTitle}" level="H4" class="textBold"/>
+                                                <ToolbarSpacer/>
+                                                <Button icon="sap-icon://filter" type="Transparent" tooltip="{i18n>poFilterStatus}"/>
+                                                <Button icon="sap-icon://download" type="Transparent" tooltip="{i18n>poExport}"/>
+                                            </Toolbar>
+                                        </headerToolbar>
+                                        <Table id="invTable" items="{/invoices}" class="tonalTable" sticky="ColumnHeaders">
+                                            <columns>
+                                                <Column width="20%"><Text text="{i18n>invColFolio}"/></Column>
+                                                <Column width="18%"><Text text="{i18n>invColDate}"/></Column>
+                                                <Column width="20%"><Text text="{i18n>colAmount}"/></Column>
+                                                <Column width="20%"><Text text="{i18n>colStatus}"/></Column>
+                                                <Column width="22%" hAlign="End"><Text text="{i18n>poColActions}"/></Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <VBox>
+                                                            <Text text="{invoiceNumber}" class="textBold"/>
+                                                            <Label text="OC: #{poRef}" class="textSecondary"/>
+                                                        </VBox>
+                                                        <Text text="{issueDate}" class="textSecondary"/>
+                                                        <Text text="{amount}" class="textBold"/>
+                                                        <ObjectStatus text="{status}" state="{statusState}" inverted="false"/>
+                                                        <Link text="{= ${status} === 'Rechazada' ? ${i18n>invActionReview} : ${i18n>invActionDetail}}"
+                                                              press="onInvoiceAction"
+                                                              class="{= ${status} === 'Rechazada' ? 'textError textBold' : 'textPrimary textBold'}"/>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <Toolbar class="sapUiTinyMarginTop">
+                                            <Text text="{/invTableInfo}" class="textSecondary"/>
+                                            <ToolbarSpacer/>
+                                            <Button icon="sap-icon://navigation-left-arrow" type="Transparent" enabled="false"/>
+                                            <Button icon="sap-icon://navigation-right-arrow" type="Transparent"/>
+                                        </Toolbar>
+                                    </Panel>
+                                </VBox>
+
+                                <!-- RIGHT: Upload Panel -->
+                                <VBox>
+                                    <!-- Upload Card -->
+                                    <VBox class="formIsland">
+                                        <Title text="{i18n>invUploadTitle}" level="H4" class="textBold sapUiSmallMarginBottom"/>
+                                        <Text text="{i18n>invUploadDesc}" class="textSecondary sapUiSmallMarginBottom"/>
+
+                                        <VBox class="uploadDropzone sapUiSmallMarginBottom" id="invDropzone">
+                                            <core:Icon src="sap-icon://upload-to-cloud" color="#00488d" size="2rem" class="sapUiSmallMarginBottom"/>
+                                            <Text text="{i18n>invDropzoneText}" class="textBold"/>
+                                            <Text text="{i18n>invDropzoneHint}" class="textSecondary sapUiTinyMarginTop"/>
+                                        </VBox>
+
+                                        <VBox class="sapUiSmallMarginBottom">
+                                            <Label text="{i18n>invLinkedPO}" class="formLabel sapUiTinyMarginBottom"/>
+                                            <Select selectedKey="" forceSelection="false" width="100%">
+                                                <core:Item key="" text="{i18n>invSelectPO}"/>
+                                                <core:Item key="PO-2024-88912" text="PO-2024-88912 - Suministros Oficina Q3"/>
+                                                <core:Item key="PO-2024-88944" text="PO-2024-88944 - Hardware Tecnol\u00F3gico"/>
+                                                <core:Item key="PO-2024-88950" text="PO-2024-88950 - Servicios Consultor\u00EDa"/>
+                                                <core:Item key="PO-2024-88972" text="PO-2024-88972 - Contrato Mantenimiento"/>
+                                            </Select>
+                                        </VBox>
+
+                                        <VBox class="sapUiSmallMarginBottom">
+                                            <Label text="{i18n>invObservations}" class="formLabel sapUiTinyMarginBottom"/>
+                                            <TextArea rows="3" width="100%" placeholder="{i18n>invObservationsPlaceholder}" value="{/invObservations}"/>
+                                        </VBox>
+
+                                        <!-- Validation checklist -->
+                                        <VBox class="sapUiSmallMarginBottom">
+                                            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                                <core:Icon src="sap-icon://sys-enter-2" color="#005426" size="1rem" class="sapUiSmallMarginEnd"/>
+                                                <Text text="{i18n>invValidationRFC}" class="textSecondary"/>
+                                            </HBox>
+                                            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+                                                <core:Icon src="sap-icon://circle-task-2" color="#c2c6d4" size="1rem" class="sapUiSmallMarginEnd"/>
+                                                <Text text="{i18n>invValidationXML}" class="textSecondary"/>
+                                            </HBox>
+                                            <HBox alignItems="Center">
+                                                <core:Icon src="sap-icon://circle-task-2" color="#c2c6d4" size="1rem" class="sapUiSmallMarginEnd"/>
+                                                <Text text="{i18n>invValidationSeal}" class="textSecondary"/>
+                                            </HBox>
+                                        </VBox>
+
+                                        <Button text="{i18n>invSubmitForReview}" type="Emphasized" width="100%"
+                                                icon="sap-icon://paper-plane" iconFirst="true" press="onSubmitInvoice"
+                                                class="sapUiSmallMarginTop"/>
+
+                                        <Text text="{i18n>invSubmitDisclaimer}" class="textSecondary sapUiSmallMarginTop"
+                                              textAlign="Center"/>
+                                    </VBox>
+
+                                  
+                                </VBox>
+
+                            </l:Grid>
+                        </IconTabFilter>
+
+                        <!-- TAB 2: Subir Factura -->
+                        <IconTabFilter key="upload" text="{i18n>invTabUpload}" icon="sap-icon://upload">
+                            <VBox class="formIsland" alignItems="Center">
+                                <core:Icon src="sap-icon://upload-to-cloud" color="#00488d" size="3rem" class="sapUiMediumMarginBottom"/>
+                                <Title text="{i18n>invBulkUploadTitle}" level="H3" class="sapUiSmallMarginBottom"/>
+                                <Text text="{i18n>invBulkUploadDesc}" class="textSecondary sapUiSmallMarginBottom" textAlign="Center"/>
+                                <Button text="{i18n>invBulkUploadBtn}" type="Emphasized" icon="sap-icon://upload" press="onBulkUpload"/>
+                            </VBox>
+                        </IconTabFilter>
+
+                        <!-- TAB 3: Historial de Pagos -->
+                        <IconTabFilter key="payments" text="{i18n>invTabPayments}" icon="sap-icon://payment-approval">
+                            <Panel class="roundedXL noShadow">
+                                <headerToolbar>
+                                    <Toolbar>
+                                        <Title text="{i18n>invPaymentHistory}" level="H4" class="textBold"/>
+                                        <ToolbarSpacer/>
+                                    </Toolbar>
+                                </headerToolbar>
+                                <Table items="{/payments}" class="tonalTable" sticky="ColumnHeaders"
+                                       noDataText="{i18n>invNoPayments}">
+                                    <columns>
+                                        <Column width="20%"><Text text="{i18n>invPayRef}"/></Column>
+                                        <Column width="20%"><Text text="{i18n>invPayInvoice}"/></Column>
+                                        <Column width="20%"><Text text="{i18n>colDate}"/></Column>
+                                        <Column width="20%" hAlign="End"><Text text="{i18n>colAmount}"/></Column>
+                                        <Column width="20%"><Text text="{i18n>colStatus}"/></Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="{paymentRef}" class="textBold"/>
+                                                <Text text="{invoiceRef}" class="textSecondary"/>
+                                                <Text text="{date}" class="textSecondary"/>
+                                                <Text text="{amount}" class="textBold"/>
+                                                <ObjectStatus text="{status}" state="{statusState}"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </Panel>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar class="footerToolbar">
+                <Label text="{i18n>copyright}" class="footerLabel"/>
+                <ToolbarSpacer/>
+            </Toolbar>
+        </footer>
+    </Page>
+
+</mvc:View>

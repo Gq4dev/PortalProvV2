@@ -25,7 +25,7 @@
             <tnt:SideNavigation id="sideNav" selectedKey="dashboard" itemSelect="onSideNavSelect" class="sideNavigation">
                 <tnt:fixedItem>
                     <tnt:NavigationList>
-                        <tnt:NavigationListItem text="Acme Corp Services" icon="sap-icon://factory" enabled="false"/>
+                        <tnt:NavigationListItem text="Altromondo S.A." icon="sap-icon://factory" enabled="false"/>
                     </tnt:NavigationList>
                 </tnt:fixedItem>
                 <tnt:item>

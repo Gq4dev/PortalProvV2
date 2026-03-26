@@ -1,0 +1,192 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    controllerName="supplier.portal.controller.OrdenCompraDetalle">
+
+    <Page showHeader="false" enableScrolling="true" class="sapUiNoContentPadding">
+        <content>
+            <VBox class="sapUiResponsiveMargin sapUiLargeMarginTop">
+
+                <!-- === COMPACT HEADER === -->
+                <VBox class="formIsland sapUiMediumMarginBottom">
+                    <Breadcrumbs class="sapUiSmallMarginBottom">
+                        <Link text="{i18n>breadPortal}"/>
+                        <Link text="{i18n>breadProcurement}"/>
+                        <Link text="{i18n>poPageTitle}" press="onNavBack"/>
+                        <Link text="{/poDetail/poNumber}" class="textPrimary"/>
+                    </Breadcrumbs>
+
+                    <HBox justifyContent="SpaceBetween" alignItems="Center">
+                        <HBox alignItems="Center">
+                            <Title text="{/poDetail/poNumber}" level="H2" class="textBold sapUiSmallMarginEnd"/>
+                            <ObjectStatus text="{/poDetail/status}" state="{/poDetail/statusState}"
+                                          class="statusBadge"/>
+                        </HBox>
+                        <HBox>
+                            <Button text="{i18n>podBtnPrint}" icon="sap-icon://print" type="Transparent" class="sapUiSmallMarginEnd"/>
+                            <Button text="{i18n>podBtnContact}" icon="sap-icon://email" type="Emphasized"/>
+                        </HBox>
+                    </HBox>
+
+                    <Text text="{/poDetail/description}" class="sectionSubtitle sapUiSmallMarginTop"/>
+
+                    <!-- Inline metadata row -->
+                    <HBox class="sapUiMediumMarginTop" wrap="Wrap">
+                        <VBox class="sapUiMediumMarginEnd">
+                            <Label text="{i18n>podKpiAmount}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Text text="{/poDetail/amount}" class="textBold textPrimary"/>
+                        </VBox>
+                        <VBox class="sapUiMediumMarginEnd">
+                            <Label text="{i18n>podKpiCreated}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Text text="{/poDetail/date}" class="textBold"/>
+                        </VBox>
+                        <VBox class="sapUiMediumMarginEnd">
+                            <Label text="{i18n>podKpiDelivery}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Text text="{/poDetail/deliveryDate}" class="textBold"/>
+                        </VBox>
+                        <VBox class="sapUiMediumMarginEnd">
+                            <Label text="{i18n>podKpiItems}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Text text="{/poDetail/itemCount}" class="textBold"/>
+                        </VBox>
+                        <VBox class="sapUiMediumMarginEnd">
+                            <Label text="{i18n>podBuyer}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Text text="{/poDetail/buyer}" class="textBold"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>podPaymentTerms}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Text text="{/poDetail/paymentTerms}" class="textBold"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- === MAIN CONTENT: 2 columns === -->
+                <l:Grid hSpacing="1" vSpacing="1">
+
+                    <!-- LEFT: L\u00EDneas de la Orden -->
+                    <VBox>
+                        <layoutData>
+                            <l:GridData span="L8 M12 S12"/>
+                        </layoutData>
+                        <VBox class="formIsland">
+                            <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                                <core:Icon src="sap-icon://product" class="formIslandIcon sapUiSmallMarginEnd"/>
+                                <Title text="{i18n>podLineItems}" level="H3" class="formIslandTitle"/>
+                            </HBox>
+                            <Table items="{/poDetail/lineItems}" class="tonalTable" sticky="ColumnHeaders">
+                                <columns>
+                                    <Column width="6%"><Text text="{i18n>podColPos}"/></Column>
+                                    <Column width="34%"><Text text="{i18n>podColMaterial}"/></Column>
+                                    <Column width="12%" hAlign="Center"><Text text="{i18n>podColQty}"/></Column>
+                                    <Column width="14%" hAlign="End"><Text text="{i18n>podColUnitPrice}"/></Column>
+                                    <Column width="14%" hAlign="End"><Text text="{i18n>podColTotal}"/></Column>
+                                    <Column width="20%"><Text text="{i18n>colStatus}"/></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{pos}" class="textSecondary"/>
+                                            <VBox>
+                                                <Text text="{material}" class="textBold"/>
+                                                <Text text="{materialCode}" class="textSecondary"/>
+                                            </VBox>
+                                            <Text text="{quantity}" class="textBold"/>
+                                            <Text text="{unitPrice}" class="textSecondary"/>
+                                            <Text text="{totalPrice}" class="textBold"/>
+                                            <ObjectStatus text="{itemStatus}" state="{itemStatusState}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+
+                            <!-- Totals -->
+                            <VBox class="sapUiMediumMarginTop" alignItems="End">
+                                <HBox justifyContent="SpaceBetween" width="250px" class="sapUiTinyMarginBottom">
+                                    <Text text="{i18n>podSubtotal}" class="textSecondary"/>
+                                    <Text text="{/poDetail/subtotal}" class="textBold"/>
+                                </HBox>
+                                <HBox justifyContent="SpaceBetween" width="250px" class="sapUiTinyMarginBottom">
+                                    <Text text="{i18n>podTax}" class="textSecondary"/>
+                                    <Text text="{/poDetail/tax}" class="textBold"/>
+                                </HBox>
+                                <HBox justifyContent="SpaceBetween" width="250px"
+                                      class="sapUiSmallMarginTop" style="border-top:2px solid #e1e3e4; padding-top:0.5rem">
+                                    <Title text="{i18n>podTotal}" level="H5" class="textBold"/>
+                                    <Title text="{/poDetail/amount}" level="H5" class="textBold textPrimary"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <!-- Notes (below line items) -->
+                        <VBox class="formIsland sapUiMediumMarginTop">
+                            <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                                <core:Icon src="sap-icon://notes" class="formIslandIcon sapUiSmallMarginEnd"/>
+                                <Title text="{i18n>podNotes}" level="H3" class="formIslandTitle"/>
+                            </HBox>
+                            <Text text="{/poDetail/notes}" class="textSecondary"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- RIGHT: Activity + Docs -->
+                    <VBox>
+                        <layoutData>
+                            <l:GridData span="L4 M12 S12"/>
+                        </layoutData>
+                        <!-- Activity Timeline -->
+                        <VBox class="formIsland sapUiMediumMarginBottom">
+                            <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                                <core:Icon src="sap-icon://history" class="formIslandIcon sapUiSmallMarginEnd"/>
+                                <Title text="{i18n>podTimeline}" level="H3" class="formIslandTitle"/>
+                            </HBox>
+                            <VBox items="{/poDetail/timeline}">
+                                <HBox class="sapUiSmallMarginBottom" alignItems="Start">
+                                    <core:Icon src="{timelineIcon}" size="1rem"
+                                               color="{= ${timelineState} === 'Success' ? '#005426' : (${timelineState} === 'Information' ? '#00488d' : (${timelineState} === 'Error' ? '#ba1a1a' : '#5c5f62'))}"
+                                               class="sapUiSmallMarginEnd sapUiTinyMarginTop"/>
+                                    <VBox>
+                                        <Text text="{timelineText}" class="textBold"/>
+                                        <Text text="{timelineDate}" class="textSecondary"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <!-- Related Documents -->
+                        <VBox class="formIsland sapUiMediumMarginBottom">
+                            <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                                <core:Icon src="sap-icon://attachment" class="formIslandIcon sapUiSmallMarginEnd"/>
+                                <Title text="{i18n>podRelatedDocs}" level="H3" class="formIslandTitle"/>
+                            </HBox>
+                            <VBox items="{/poDetail/relatedDocs}">
+                                <HBox class="docCard sapUiTinyMarginBottom" alignItems="Center" justifyContent="SpaceBetween">
+                                    <HBox alignItems="Center">
+                                        <core:Icon src="{docIcon}" size="1rem" color="#00488d" class="sapUiSmallMarginEnd"/>
+                                        <VBox>
+                                            <Text text="{docName}" class="textBold"/>
+                                            <Text text="{docType}" class="textSecondary"/>
+                                        </VBox>
+                                    </HBox>
+                                    <Button icon="sap-icon://download" type="Transparent" tooltip="{i18n>podDownload}"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                    </VBox>
+
+                </l:Grid>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar class="footerToolbar">
+                <Button text="{i18n>podBtnBack}" icon="sap-icon://nav-back" type="Default" press="onNavBack"/>
+                <ToolbarSpacer/>
+                <Button text="{i18n>podBtnDispute}" type="Default" icon="sap-icon://warning2"/>
+                <Button text="{i18n>podBtnConfirmReceipt}" type="Emphasized" icon="sap-icon://accept" press="onConfirmReceipt"/>
+            </Toolbar>
+        </footer>
+    </Page>
+
+</mvc:View>

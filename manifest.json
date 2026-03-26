@@ -29,13 +29,19 @@
                 { "name": "dashboard", "pattern": "", "target": "dashboard" },
                 { "name": "datosGenerales", "pattern": "datos-generales", "target": "datosGenerales" },
                 { "name": "cargaDocumentos", "pattern": "carga-documentos", "target": "cargaDocumentos" },
-                { "name": "datosBancarios", "pattern": "datos-bancarios", "target": "datosBancarios" }
+                { "name": "datosBancarios", "pattern": "datos-bancarios", "target": "datosBancarios" },
+                { "name": "ordenesCompra", "pattern": "ordenes-compra", "target": "ordenesCompra" },
+                { "name": "facturas", "pattern": "facturas", "target": "facturas" },
+                { "name": "ordenCompraDetalle", "pattern": "ordenes-compra/{poIndex}", "target": "ordenCompraDetalle" }
             ],
             "targets": {
                 "dashboard": { "viewName": "Dashboard", "viewLevel": 1 },
                 "datosGenerales": { "viewName": "DatosGenerales", "viewLevel": 2 },
                 "cargaDocumentos": { "viewName": "CargaDocumentos", "viewLevel": 3 },
-                "datosBancarios": { "viewName": "DatosBancarios", "viewLevel": 4 }
+                "datosBancarios": { "viewName": "DatosBancarios", "viewLevel": 4 },
+                "ordenesCompra": { "viewName": "OrdenesCompra", "viewLevel": 5 },
+                "facturas": { "viewName": "Facturas", "viewLevel": 6 },
+                "ordenCompraDetalle": { "viewName": "OrdenCompraDetalle", "viewLevel": 7 }
             }
         }
     }
