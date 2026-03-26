@@ -1,0 +1,103 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    controllerName="supplier.portal.controller.CargaDocumentos">
+
+    <Page showHeader="false" enableScrolling="true" class="sapUiNoContentPadding">
+        <content>
+            <VBox class="sapUiResponsiveMargin sapUiLargeMarginTop">
+
+                <!-- === HEADER === -->
+                <HBox justifyContent="SpaceBetween" alignItems="End" class="sapUiLargeMarginBottom">
+                    <VBox width="65%">
+                        <Breadcrumbs class="sapUiTinyMarginBottom">
+                            <Link text="{i18n>breadRegistration}"/>
+                            <Link text="{i18n>breadOnboarding}"/>
+                        </Breadcrumbs>
+                        <Title text="{i18n>docUploadTitle}" level="H1" class="sectionTitle sapUiSmallMarginBottom"/>
+                        <Text text="{i18n>docUploadSubtitle}" class="sectionSubtitle"/>
+                    </VBox>
+                    <VBox class="progressBox">
+                        <Label text="{i18n>completionStatus}" class="sectionLabel"/>
+                        <HBox alignItems="Baseline">
+                            <Title text="{/uploadProgress}%" class="progressValue sapUiTinyMarginEnd"/>
+                            <Text text="{/uploadSummary}" class="textSecondary"/>
+                        </HBox>
+                        <ProgressIndicator percentValue="{/uploadProgress}" showValue="false" state="Information"
+                                           class="sapUiSmallMarginTop"/>
+                    </VBox>
+                </HBox>
+
+                <!-- === DOCUMENT CARDS (data-driven) === -->
+                <VBox class="formIsland" items="{/documents}">
+                    <Label text="{i18n>documentType}" class="sectionLabel sapUiSmallMarginBottom"/>
+
+                    <VBox class="docCard sapUiSmallMarginBottom">
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <HBox alignItems="Center">
+                                <core:Icon src="{icon}" size="1.5rem"
+                                           class="docCardIcon {= ${status} === 'Uploaded' ? 'docCardIconSuccess' : (${status} === 'Error' ? 'docCardIconError' : 'docCardIconNeutral')} sapUiMediumMarginEnd"/>
+                                <VBox class="docCardText">
+                                    <Text text="{name}" class="textBold docCardName"/>
+                                    <Text text="{= ${status} === 'Error' ? ${errorText} : ${fileTypes}}"
+                                          class="{= ${status} === 'Error' ? 'textError docCardMeta' : 'textSecondary docCardMeta'}"/>
+                                </VBox>
+                            </HBox>
+                            <ObjectStatus text="{= ${status} === 'Uploaded' ? ${i18n>statusUploaded} : (${status} === 'Error' ? ${i18n>statusError} : ${i18n>statusPending})}"
+                                          icon="{statusIcon}"
+                                          state="{statusState}"
+                                          class="statusBadge {= ${status} === 'Uploaded' ? 'statusUploaded' : (${status} === 'Error' ? 'statusError' : 'statusPending')}"/>
+                        </HBox>
+
+                        <!-- Uploaded state: show file name + actions -->
+                        <HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMarginTop"
+                              visible="{= ${status} === 'Uploaded'}">
+                            <Text text="{fileName}" class="textSecondary"/>
+                            <HBox>
+                                <Button icon="sap-icon://show" type="Transparent" tooltip="{i18n>preview}" class="sapUiTinyMarginEnd"/>
+                                <Button icon="sap-icon://delete" type="Transparent" tooltip="{i18n>delete}" press="onDeleteDocument"/>
+                            </HBox>
+                        </HBox>
+
+                        <!-- Error state: reupload button -->
+                        <HBox justifyContent="End" class="sapUiSmallMarginTop"
+                              visible="{= ${status} === 'Error'}">
+                            <Button text="{i18n>reupload}" icon="sap-icon://upload" type="Emphasized" press="onUploadDocument"/>
+                        </HBox>
+
+                        <!-- Pending state: upload button -->
+                        <HBox justifyContent="End" class="sapUiSmallMarginTop"
+                              visible="{= ${status} === 'Pending'}">
+                            <Button text="{i18n>upload}" icon="sap-icon://upload" type="Default" press="onUploadDocument"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- === INFO CALLOUT === -->
+                <HBox class="infoCallout sapUiMediumMarginTop sapUiLargeMarginBottom" alignItems="Start">
+                    <core:Icon src="sap-icon://hint" color="#00488d" size="1.25rem" class="sapUiSmallMarginEnd"/>
+                    <VBox>
+                        <Text text="{i18n>uploadCompliance}" class="textBold textPrimary"/>
+                        <Text text="{i18n>uploadComplianceDesc}" class="textSecondary sapUiTinyMarginTop"/>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar class="footerToolbar">
+                <Label text="{i18n>copyright}" class="footerLabel"/>
+                <ToolbarSpacer/>
+                <Button text="{i18n>cancel}" type="Default" press="onCancel"/>
+                <Button text="{i18n>save}" type="Default"/>
+                <Button text="{i18n>submitRegistration}" type="Emphasized" icon="sap-icon://paper-plane"
+                        iconFirst="false" press="onSubmit"/>
+            </Toolbar>
+        </footer>
+    </Page>
+
+</mvc:View>

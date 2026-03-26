@@ -1,0 +1,123 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    controllerName="supplier.portal.controller.DatosBancarios">
+
+    <Page showHeader="false" enableScrolling="true" class="sapUiNoContentPadding">
+        <content>
+            <VBox class="sapUiResponsiveMargin sapUiLargeMarginTop">
+
+                <!-- === HEADER === -->
+                <HBox justifyContent="SpaceBetween" alignItems="End" class="sapUiLargeMarginBottom">
+                    <VBox width="70%">
+                        <Breadcrumbs class="sapUiTinyMarginBottom">
+                            <Link text="{i18n>breadProfile}"/>
+                            <Link text="{i18n>breadFinancial}"/>
+                        </Breadcrumbs>
+                        <Title text="{i18n>bankingTaxTitle}" level="H1" class="sectionTitle sapUiSmallMarginBottom"/>
+                        <Text text="{i18n>bankingTaxSubtitle}" class="sectionSubtitle"/>
+                    </VBox>
+                    <VBox alignItems="End">
+                        <Label text="{i18n>status}" class="sectionLabel sapUiTinyMarginBottom"/>
+                        <HBox alignItems="Center" class="verifiedBadge">
+                            <core:Icon src="sap-icon://sys-enter-2" color="#005426" size="0.75rem" class="sapUiTinyMarginEnd"/>
+                            <Text text="{i18n>verifiedProvider}" class="textBold textTertiary"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <!-- === Bank Details === -->
+                <VBox class="formIsland sapUiMediumMarginBottom">
+                    <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                        <core:Icon src="sap-icon://capital-projects" class="formIslandIcon sapUiSmallMarginEnd"/>
+                        <Title text="{i18n>bankDetails}" level="H3" class="formIslandTitle"/>
+                    </HBox>
+                    <l:Grid defaultSpan="L6 M6 S12" hSpacing="2" vSpacing="1">
+                        <VBox>
+                            <Label text="{i18n>bankName}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/bankName}" placeholder="{i18n>bankNamePlaceholder}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>accountNumber}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/accountNumber}" placeholder="{i18n>accountPlaceholder}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>accountType}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Select selectedKey="{/accountType}" forceSelection="true">
+                                <core:Item key="Checking / Current" text="{i18n>optChecking}"/>
+                                <core:Item key="Savings" text="{i18n>optSavings}"/>
+                                <core:Item key="Corporate Treasury" text="{i18n>optCorporate}"/>
+                            </Select>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>currency}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Select selectedKey="{/currency}" forceSelection="true">
+                                <core:Item key="USD - US Dollar" text="{i18n>optUSD}"/>
+                                <core:Item key="EUR - Euro" text="{i18n>optEUR}"/>
+                                <core:Item key="GBP - British Pound" text="{i18n>optGBP}"/>
+                                <core:Item key="JPY - Japanese Yen" text="{i18n>optJPY}"/>
+                            </Select>
+                        </VBox>
+                    </l:Grid>
+                    <VBox class="sapUiSmallMarginTop">
+                        <Label text="{i18n>swiftCode}" class="formLabel sapUiTinyMarginBottom"/>
+                        <Input value="{/swiftCode}" placeholder="{i18n>swiftPlaceholder}"/>
+                        <Label text="{i18n>swiftDescription}" class="textSecondary sapUiTinyMarginTop"/>
+                    </VBox>
+                </VBox>
+
+                <!-- === Tax Compliance === -->
+                <VBox class="formIsland sapUiMediumMarginBottom">
+                    <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                        <core:Icon src="sap-icon://official-service" class="formIslandIcon sapUiSmallMarginEnd"/>
+                        <Title text="{i18n>taxCompliance}" level="H3" class="formIslandTitle"/>
+                    </HBox>
+                    <VBox>
+                        <HBox class="taxCheckItem sapUiSmallMarginBottom" alignItems="Start">
+                            <CheckBox selected="{/w9Form}" class="sapUiSmallMarginEnd"/>
+                            <VBox>
+                                <Text text="{i18n>w9FormTitle}" class="textBold"/>
+                                <Text text="{i18n>w9FormDesc}" class="textSecondary"/>
+                            </VBox>
+                        </HBox>
+                        <HBox class="taxCheckItem" alignItems="Start">
+                            <CheckBox selected="{/taxExemption}" class="sapUiSmallMarginEnd"/>
+                            <VBox>
+                                <Text text="{i18n>taxExemptionTitle}" class="textBold"/>
+                                <Text text="{i18n>taxExemptionDesc}" class="textSecondary"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- === Required Documents === -->
+                <VBox class="formIsland sapUiMediumMarginBottom">
+                    <Label text="{i18n>requiredDocuments}" class="sectionLabel sapUiSmallMarginBottom" design="Bold"/>
+                    <VBox class="uploadDropzone">
+                        <core:Icon src="sap-icon://upload-to-cloud" color="#00488d" size="2rem" class="sapUiSmallMarginBottom"/>
+                        <Text text="{i18n>bankConfirmationLetter}" class="textBold"/>
+                        <Text text="{i18n>bankDocTypes}" class="textSecondary sapUiTinyMarginTop"/>
+                        <Link text="{i18n>browseFiles}" class="textPrimary textBold sapUiSmallMarginTop" press="onBrowseFiles"/>
+                    </VBox>
+                    <HBox class="infoCallout sapUiSmallMarginTop" alignItems="Start">
+                        <core:Icon src="sap-icon://hint" color="#00488d" size="0.875rem" class="sapUiSmallMarginEnd"/>
+                        <Text text="{i18n>bankDocCallout}" class="textSecondary"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar class="footerToolbar">
+                <Label text="{i18n>copyright}" class="footerLabel"/>
+                <ToolbarSpacer/>
+                <Button text="{i18n>cancel}" type="Default"/>
+                <Button text="{i18n>save}" type="Default"/>
+                <Button text="{i18n>submitInformation}" type="Emphasized" press="onSubmit"/>
+            </Toolbar>
+        </footer>
+    </Page>
+
+</mvc:View>

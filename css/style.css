@@ -1,0 +1,497 @@
+/* ============================================
+   HORIZON ENTERPRISE — Architectural Ledger
+   Custom CSS for SAPUI5 Freestyle
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* === CSS Variables === */
+:root {
+    --primary: #00488d;
+    --primary-container: #005fb8;
+    --on-primary: #ffffff;
+    --secondary: #5c5f62;
+    --tertiary: #005426;
+    --error: #ba1a1a;
+    --error-container: #ffdad6;
+    --surface: #f8f9fa;
+    --surface-container-lowest: #ffffff;
+    --surface-container-low: #f3f4f5;
+    --surface-container: #edeeef;
+    --surface-container-high: #e7e8e9;
+    --surface-container-highest: #e1e3e4;
+    --on-surface: #191c1d;
+    --on-surface-variant: #424752;
+    --outline: #727783;
+    --outline-variant: #c2c6d4;
+}
+
+/* === Global === */
+.sapUiBody {
+    font-family: 'Inter', '72', '72full', Arial, Helvetica, sans-serif !important;
+    background-color: var(--surface) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* === ShellBar / TopAppBar Glass Effect === */
+.supplierShellBar {
+    background: rgba(255,255,255,0.80) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(226,228,230,0.5) !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
+}
+.supplierShellBar .sapMTitle,
+.supplierShellBar .sapFShellBarTitle {
+    font-weight: 700 !important;
+    color: #0a2a5e !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* === Side Navigation === */
+.sideNavigation {
+    background-color: #fafbfc !important;
+    border-right: 1px solid rgba(226,228,230,0.5) !important;
+}
+.sideNavigation .sapTntNavLIItem.sapTntNavLIItemSelected {
+    background-color: #e8f0fe !important;
+    border-right: 4px solid var(--primary) !important;
+}
+.sideNavigation .sapTntNavLIItem.sapTntNavLIItemSelected .sapMText,
+.sideNavigation .sapTntNavLIItem.sapTntNavLIItemSelected .sapUiIcon {
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+}
+.sideNavHeader {
+    background-color: #f1f3f4 !important;
+    padding: 1.25rem 1.5rem !important;
+}
+.sideNavHeader .sapMTitle {
+    font-weight: 900 !important;
+    color: #0a2a5e !important;
+    font-size: 1rem !important;
+}
+.sideNavHeader .sapMLabel {
+    color: var(--secondary) !important;
+    font-size: 0.625rem !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+}
+
+/* === Object Page Header === */
+.objectPageHeader {
+    background-color: var(--surface-container-lowest) !important;
+    padding: 2.5rem 2rem !important;
+    position: relative;
+    overflow: hidden;
+}
+.objectPageHeader::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 33%; height: 100%;
+    background: linear-gradient(to left, rgba(0,72,141,0.06), transparent);
+    pointer-events: none;
+}
+
+/* === Badges / Tags === */
+.tagBadge {
+    font-size: 0.625rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    border-radius: 999px !important;
+    padding: 0.25rem 0.75rem !important;
+}
+.tagDraft {
+    background-color: #fff8e1 !important;
+    color: #b8860b !important;
+    border: 1px solid #ffe082 !important;
+}
+.tagNewReg {
+    background-color: var(--surface-container-high) !important;
+    color: var(--secondary) !important;
+}
+
+/* === KPI Cards (Bento Grid) === */
+.kpiCard {
+    background-color: var(--surface-container-lowest) !important;
+    border-radius: 0.75rem !important;
+    padding: 2rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
+    border: 1px solid rgba(194,198,212,0.1) !important;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+.kpiCard:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+}
+.kpiLabel {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    color: var(--secondary) !important;
+    margin-bottom: 0.5rem !important;
+}
+.kpiValue {
+    font-size: 2.25rem !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.1 !important;
+}
+.kpiValuePrimary { color: var(--primary) !important; }
+.kpiValueTertiary { color: var(--tertiary) !important; }
+.kpiValueSurface { color: var(--on-surface) !important; }
+.kpiSubtext {
+    font-size: 0.8rem !important;
+    color: var(--on-surface-variant) !important;
+    margin-top: 0.25rem !important;
+}
+.kpiIconRight {
+    opacity: 0.25 !important;
+}
+
+/* === Section Headers (Headline Typography) === */
+.sectionTitle {
+    font-size: 2.5rem !important;
+    font-weight: 900 !important;
+    color: var(--on-surface) !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.1 !important;
+}
+.sectionSubtitle {
+    color: var(--on-surface-variant) !important;
+    font-size: 0.875rem !important;
+    max-width: 40rem;
+    line-height: 1.5 !important;
+}
+.sectionLabel {
+    font-size: 0.625rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    color: var(--secondary) !important;
+}
+
+/* === Form Islands (SimpleForm Blocks) === */
+.formIsland {
+    background-color: var(--surface-container-low) !important;
+    border-radius: 1rem !important;
+    padding: 2rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03) !important;
+    margin-bottom: 1.5rem !important;
+}
+.formIslandTitle {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: var(--on-surface) !important;
+}
+.formIslandIcon {
+    background-color: var(--surface-container-lowest) !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+    padding: 0.5rem !important;
+    color: var(--primary) !important;
+}
+
+/* === Form Labels === */
+.formLabel {
+    font-size: 0.688rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: var(--secondary) !important;
+}
+
+/* === Form Inputs (Recessed Style) === */
+.formIsland .sapMInput .sapMInputBaseInner,
+.formIsland .sapMSlt .sapMSltLabel,
+.formIsland .sapMSlt {
+    background-color: var(--surface-container-highest) !important;
+    border: none !important;
+    border-radius: 0.5rem !important;
+    font-weight: 500 !important;
+}
+.formIsland .sapMInput.sapMInputFocused .sapMInputBaseInner {
+    box-shadow: 0 0 0 2px var(--primary) !important;
+}
+
+/* === Validation Error States === */
+.inputError .sapMInputBaseInner {
+    border: 2px solid var(--error) !important;
+    background-color: #fff5f5 !important;
+}
+.errorMessage {
+    color: var(--error) !important;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    margin-top: 0.25rem !important;
+}
+
+/* === Progress Indicator === */
+.progressBox {
+    background-color: rgba(0,72,141,0.05) !important;
+    border: 1px solid rgba(0,72,141,0.1) !important;
+    border-radius: 0.75rem !important;
+    padding: 1.5rem !important;
+}
+.progressValue {
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    color: var(--primary) !important;
+    letter-spacing: -0.04em !important;
+}
+.sapMPI .sapMPIBar {
+    background-color: var(--primary) !important;
+    border-radius: 999px !important;
+}
+.sapMPI .sapMPIBarRemaining {
+    background-color: var(--surface-container-highest) !important;
+    border-radius: 999px !important;
+}
+
+/* === Table (No Lines, Tonal) === */
+.tonalTable .sapMListTblHeader {
+    background-color: var(--surface-container-low) !important;
+    border: none !important;
+}
+.tonalTable .sapMListTblHeader .sapMLabel,
+.tonalTable .sapMListTblHeaderCell {
+    font-size: 0.688rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: var(--secondary) !important;
+    border: none !important;
+}
+.tonalTable .sapMListTblRow {
+    border-bottom: 1px solid rgba(241,243,244,0.8) !important;
+}
+.tonalTable .sapMListTblRow:hover {
+    background-color: rgba(248,249,250,0.5) !important;
+}
+.tonalTable .sapMListTblCell {
+    border: none !important;
+    padding: 1rem 1.5rem !important;
+}
+
+/* === Status Badges in Table === */
+.statusBadge {
+    font-size: 0.688rem !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    padding: 0.25rem 0.75rem !important;
+    display: inline-block !important;
+}
+.statusCompleted { background-color: rgba(0,84,38,0.1) !important; color: var(--tertiary) !important; }
+.statusProcessing { background-color: rgba(0,72,141,0.1) !important; color: var(--primary) !important; }
+.statusDraft { background-color: rgba(224,227,230,0.5) !important; color: var(--secondary) !important; }
+.statusOverdue { background-color: rgba(186,26,26,0.1) !important; color: var(--error) !important; }
+.statusUploaded { background-color: rgba(0,84,38,0.1) !important; color: var(--tertiary) !important; }
+.statusError { background-color: rgba(186,26,26,0.1) !important; color: var(--error) !important; }
+.statusPending { background-color: var(--surface-container-high) !important; color: var(--secondary) !important; }
+
+/* === Quick Action Buttons === */
+.quickActionBtn {
+    background-color: rgba(0,95,184,0.06) !important;
+    border-radius: 0.75rem !important;
+    padding: 1rem !important;
+    border: none !important;
+    text-align: left !important;
+    width: 100% !important;
+}
+.quickActionBtn .sapMBtnInner {
+    justify-content: flex-start !important;
+}
+.quickActionBtn:hover {
+    background-color: rgba(0,95,184,0.12) !important;
+}
+
+/* === Document Cards === */
+.docCard {
+    background-color: var(--surface-container-lowest) !important;
+    border-radius: 0.75rem !important;
+    padding: 1.25rem 1.5rem !important;
+    transition: box-shadow 0.2s ease;
+}
+.docCard:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06) !important;
+}
+.docCardError {
+    border: 2px solid rgba(186,26,26,0.12) !important;
+}
+.docCardName {
+    font-size: 0.9375rem !important;
+    line-height: 1.3 !important;
+}
+.docCardMeta {
+    font-size: 0.8125rem !important;
+    margin-top: 0.25rem !important;
+    line-height: 1.3 !important;
+}
+.docCardText {
+    padding: 0.125rem 0 !important;
+}
+.docCardIcon {
+    width: 3rem !important;
+    height: 3rem !important;
+    min-width: 3rem !important;
+    border-radius: 0.625rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    
+}
+.docCardIcon > .sapUiIcon {
+    font-size: 1.375rem !important;
+}
+.docCardIconSuccess { background-color: rgba(0,95,184,0.08) !important; color: var(--primary) !important; }
+.docCardIconError { background-color: rgba(186,26,26,0.1) !important; color: var(--error) !important; }
+.docCardIconNeutral { background-color: var(--surface-container-high) !important; color: var(--secondary) !important; }
+
+/* === Upload Dropzone === */
+.uploadDropzone {
+    border: 2px dashed var(--outline-variant) !important;
+    border-radius: 0.75rem !important;
+    padding: 2rem !important;
+    text-align: center !important;
+    background-color: var(--surface-container-lowest) !important;
+    transition: border-color 0.2s ease;
+    cursor: pointer;
+}
+.uploadDropzone:hover {
+    border-color: var(--primary) !important;
+}
+
+/* === Info Callout === */
+.infoCallout {
+    background-color: rgba(0,95,184,0.04) !important;
+    border: 1px solid rgba(0,72,141,0.1) !important;
+    border-radius: 0.75rem !important;
+    padding: 1.5rem !important;
+}
+
+/* === Help Center Card (Dark Bento) === */
+.helpCenterCard {
+    background: linear-gradient(135deg, #0f172a, #1e293b) !important;
+    border-radius: 1rem !important;
+    padding: 1.5rem !important;
+    color: white !important;
+    position: relative;
+    overflow: hidden;
+}
+.helpCenterCard .sapMTitle,
+.helpCenterCard .sapMText,
+.helpCenterCard .sapMLabel,
+.helpCenterCard .sapMLnk,
+.helpCenterCard .sapMBtnContent {
+    color: white !important;
+}
+
+/* === Promo Cards === */
+.promoCard {
+    background-color: var(--surface-container-lowest) !important;
+    border: 1px solid rgba(226,228,230,0.5) !important;
+    border-radius: 1rem !important;
+    padding: 1.5rem !important;
+    transition: box-shadow 0.2s ease;
+    cursor: pointer;
+}
+.promoCard:hover {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06) !important;
+}
+
+/* === Footer Toolbar === */
+.footerToolbar {
+    background: rgba(255,255,255,0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-top: 1px solid rgba(226,228,230,0.6) !important;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.05) !important;
+}
+.footerToolbar .sapMBtnBack {
+    font-size: 0.688rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+}
+.footerLabel {
+    font-size: 0.625rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: #94a3b8 !important;
+}
+
+/* === Verified Status Badge === */
+.verifiedBadge {
+    background-color: rgba(0,84,38,0.08) !important;
+    border: 1px solid rgba(0,84,38,0.15) !important;
+    border-radius: 999px !important;
+    padding: 0.5rem 1rem !important;
+    color: var(--tertiary) !important;
+    font-weight: 700 !important;
+    font-size: 0.813rem !important;
+}
+
+/* === Tax Compliance Checkboxes === */
+.taxCheckItem {
+    padding: 1rem !important;
+    border-radius: 0.75rem !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease;
+}
+.taxCheckItem:hover {
+    background-color: var(--surface-container-low) !important;
+    border-color: rgba(194,198,212,0.3) !important;
+}
+
+/* === Map Placeholder === */
+.mapPlaceholder {
+    background-color: var(--surface-container-highest) !important;
+    border-radius: 0.75rem !important;
+    padding: 2.5rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 12rem !important;
+    position: relative;
+    overflow: hidden;
+}
+.mapPlaceholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,72,141,0.03), transparent);
+    pointer-events: none;
+}
+
+/* === Breadcrumb Override === */
+.sapMBreadcrumbs .sapMLnk {
+    font-size: 0.688rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: var(--secondary) !important;
+}
+
+/* === General Utility === */
+.textBold { font-weight: 700 !important; }
+.textBlack { font-weight: 900 !important; }
+.textPrimary { color: var(--primary) !important; }
+.textTertiary { color: var(--tertiary) !important; }
+.textError { color: var(--error) !important; }
+.textSecondary { color: var(--secondary) !important; }
+.trackingTight { letter-spacing: -0.03em !important; }
+.roundedXL { border-radius: 0.75rem !important; }
+.roundedFull { border-radius: 999px !important; }
+.noShadow { box-shadow: none !important; }
+.noBorder { border: none !important; }
+
+/* === Responsive tweaks === */
+@media (max-width: 768px) {
+    .sectionTitle { font-size: 1.75rem !important; }
+    .kpiValue { font-size: 1.75rem !important; }
+}

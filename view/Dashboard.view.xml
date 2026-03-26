@@ -1,0 +1,146 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    controllerName="supplier.portal.controller.Dashboard">
+
+    <Page showHeader="false" class="sapUiNoContentPadding" enableScrolling="true">
+        <content>
+            <VBox class="sapUiResponsiveMargin">
+
+                <!-- === HERO HEADER === -->
+                <HBox justifyContent="SpaceBetween" alignItems="End" class="sapUiLargeMarginBottom sapUiLargeMarginTop">
+                    <VBox>
+                        <Label text="{i18n>overview}" class="sectionLabel sapUiTinyMarginBottom"/>
+                        <Title text="{i18n>dashboardTitle}" level="H1" class="sectionTitle"/>
+                        <Text text="{i18n>dashboardWelcome}" class="sectionSubtitle sapUiSmallMarginTop"/>
+                    </VBox>
+                    <HBox>
+                        <Button text="{i18n>updateProfile}" type="Emphasized" class="sapUiSmallMarginEnd" press="onNavToProfile"/>
+                        <Button text="{i18n>contactBuyer}" type="Default"/>
+                    </HBox>
+                </HBox>
+
+                <!-- === KPI CARDS === -->
+                <l:Grid defaultSpan="L4 M4 S12" class="sapUiLargeMarginBottom" hSpacing="1" vSpacing="1">
+
+                    <HBox class="kpiCard" justifyContent="SpaceBetween" alignItems="Start">
+                        <VBox>
+                            <Label text="{i18n>registrationStatus}" class="kpiLabel"/>
+                            <Title text="{/registrationStatus}" class="kpiValue kpiValueTertiary"/>
+                            <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                <core:Icon src="sap-icon://accept" color="#005426" size="0.75rem" class="sapUiTinyMarginEnd"/>
+                                <Text text="Vence en {/expiresIn}" class="kpiSubtext"/>
+                            </HBox>
+                        </VBox>
+                        <core:Icon src="sap-icon://shield" size="1.75rem" color="#c2c6d4" class="kpiIconRight"/>
+                    </HBox>
+
+                    <HBox class="kpiCard" justifyContent="SpaceBetween" alignItems="Start">
+                        <VBox>
+                            <Label text="{i18n>pendingTasks}" class="kpiLabel"/>
+                            <Title text="{/pendingTasks}" class="kpiValue kpiValuePrimary"/>
+                            <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                <core:Icon src="sap-icon://alert" color="#ba1a1a" size="0.75rem" class="sapUiTinyMarginEnd"/>
+                                <Text text="{/criticalActions} Acciones críticas" class="kpiSubtext"/>
+                            </HBox>
+                        </VBox>
+                        <core:Icon src="sap-icon://task" size="1.75rem" color="#c2c6d4" class="kpiIconRight"/>
+                    </HBox>
+
+                    <HBox class="kpiCard" justifyContent="SpaceBetween" alignItems="Start">
+                        <VBox>
+                            <Label text="{i18n>validatedDocuments}" class="kpiLabel"/>
+                            <Title text="{/validatedDocuments}" class="kpiValue kpiValueSurface"/>
+                            <HBox alignItems="Center" class="sapUiTinyMarginTop">
+                                <core:Icon src="sap-icon://hint" color="#424752" size="0.75rem" class="sapUiTinyMarginEnd"/>
+                                <Text text="Última carga: {/lastUpload}" class="kpiSubtext"/>
+                            </HBox>
+                        </VBox>
+                        <core:Icon src="sap-icon://documents" size="1.75rem" color="#c2c6d4" class="kpiIconRight"/>
+                    </HBox>
+
+                </l:Grid>
+
+                <!-- === QUICK ACCESS === -->
+                <VBox class="sapUiMediumMarginBottom">
+                    <Label text="{i18n>quickAccess}" class="sectionLabel sapUiSmallMarginBottom"/>
+                    <Button text="{i18n>uploadInvoices}" icon="sap-icon://upload" type="Transparent"
+                            class="quickActionBtn sapUiSmallMarginBottom" width="100%" press="onNavToDocuments"/>
+                    <Button text="{i18n>updateProfile}" icon="sap-icon://edit" type="Transparent"
+                            class="quickActionBtn sapUiSmallMarginBottom" width="100%" press="onNavToProfile"/>
+                    <Button text="{i18n>contactBuyer}" icon="sap-icon://headset" type="Transparent"
+                            class="quickActionBtn sapUiSmallMarginBottom" width="100%"/>
+
+                </VBox>
+
+                <!-- === RECENT PURCHASE ORDERS === -->
+                <VBox class="sapUiLargeMarginTop">
+                    <Panel class="roundedXL noShadow" headerText="">
+                        <headerToolbar>
+                            <Toolbar>
+                                <Title text="{i18n>recentPurchaseOrders}" level="H4" class="textBold"/>
+                                <ToolbarSpacer/>
+                                <Link text="{i18n>viewAll}" class="textBold textPrimary"/>
+                            </Toolbar>
+                        </headerToolbar>
+                        <Table items="{/purchaseOrders}" class="tonalTable" sticky="ColumnHeaders">
+                            <columns>
+                                <Column width="40%"><Text text="{i18n>colPoNumber}"/></Column>
+                                <Column width="20%"><Text text="{i18n>colStatus}"/></Column>
+                                <Column width="20%"><Text text="{i18n>colDate}"/></Column>
+                                <Column width="20%" hAlign="End"><Text text="{i18n>colAmount}"/></Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Active">
+                                    <cells>
+                                        <VBox>
+                                            <Text text="{poNumber}" class="textBold"/>
+                                            <Label text="{description}" class="textSecondary"/>
+                                        </VBox>
+                                        <ObjectStatus text="{status}" state="{statusState}" inverted="false"/>
+                                        <Text text="{date}" class="textSecondary"/>
+                                        <Text text="{amount}" class="textBold"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </Panel>
+                </VBox>
+
+                <!-- === PROMO CARDS === -->
+                <l:Grid defaultSpan="L6 M6 S12" class="sapUiLargeMarginTop sapUiLargeMarginBottom" hSpacing="1" vSpacing="1">
+                    <HBox class="promoCard" alignItems="Start">
+                        <core:Icon src="sap-icon://complete" color="#005426" size="1.5rem"
+                                   class="sapUiSmallMarginEnd sapUiTinyMarginTop"/>
+                        <VBox>
+                            <Text text="{i18n>selfCertProgram}" class="textBold"/>
+                            <Text text="{i18n>selfCertDesc}" class="textSecondary sapUiTinyMarginTop"/>
+                        </VBox>
+                    </HBox>
+                    <HBox class="promoCard" alignItems="Start">
+                        <core:Icon src="sap-icon://marketing-campaign" color="#00488d" size="1.5rem"
+                                   class="sapUiSmallMarginEnd sapUiTinyMarginTop"/>
+                        <VBox>
+                            <Text text="{i18n>procurementUpdate}" class="textBold"/>
+                            <Text text="{i18n>procurementDesc}" class="textSecondary sapUiTinyMarginTop"/>
+                        </VBox>
+                    </HBox>
+                </l:Grid>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar class="footerToolbar">
+                <Label text="{i18n>copyright}" class="footerLabel"/>
+                <ToolbarSpacer/>
+                <Button text="{i18n>cancel}" type="Default"/>
+                <Button text="{i18n>save}" type="Default"/>
+                <Button text="{i18n>submit}" type="Emphasized"/>
+            </Toolbar>
+        </footer>
+    </Page>
+
+</mvc:View>

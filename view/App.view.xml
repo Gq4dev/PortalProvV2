@@ -1,0 +1,50 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+    xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    controllerName="supplier.portal.controller.App"
+    height="100%">
+
+    <tnt:ToolPage id="toolPage" sideExpanded="true" class="supplierToolPage">
+
+        <tnt:header>
+            <tnt:ToolHeader class="supplierShellBar">
+                <Button icon="sap-icon://menu2" type="Transparent" press="onToggleSideNav"/>
+                <Title text="{i18n>appTitle}" class="sapUiSmallMarginBegin textBold"/>
+                <ToolbarSpacer/>
+                <Button text="{i18n>navDashboard}" type="Transparent" press="onNavTo" class="textBold" custom:route="dashboard"/>
+                <Button text="{i18n>navPurchaseOrders}" type="Transparent"/>
+                <Button text="{i18n>navInvoices}" type="Transparent"/>
+                <Avatar src="" initials="JD" displaySize="XS" class="sapUiSmallMarginBegin"/>
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNav" selectedKey="dashboard" itemSelect="onSideNavSelect" class="sideNavigation">
+                <tnt:fixedItem>
+                    <tnt:NavigationList>
+                        <tnt:NavigationListItem text="Acme Corp Services" icon="sap-icon://factory" enabled="false"/>
+                    </tnt:NavigationList>
+                </tnt:fixedItem>
+                <tnt:item>
+                    <tnt:NavigationList>
+                        <tnt:NavigationListItem text="{i18n>navDashboard}" icon="sap-icon://home" key="dashboard"/>
+                        <tnt:NavigationListItem text="{i18n>navSupplierProfile}" icon="sap-icon://factory" key="datosGenerales"/>
+                        <tnt:NavigationListItem text="{i18n>navDocuments}" icon="sap-icon://document" key="cargaDocumentos"/>
+                        <tnt:NavigationListItem text="{i18n>navBankingTax}" icon="sap-icon://money-bills" key="datosBancarios"/>
+                        <tnt:NavigationListItem text="{i18n>navPurchaseOrders}" icon="sap-icon://receipt" key="purchaseOrders"/>
+                        <tnt:NavigationListItem text="{i18n>navInvoices}" icon="sap-icon://sales-order" key="invoices"/>
+                    </tnt:NavigationList>
+                </tnt:item>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+            <NavContainer id="appPageContainer"/>
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
+</mvc:View>

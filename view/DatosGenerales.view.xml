@@ -1,0 +1,160 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    controllerName="supplier.portal.controller.DatosGenerales">
+
+    <Page showHeader="false" enableScrolling="true" class="sapUiNoContentPadding">
+        <content>
+
+            <!-- === OBJECT PAGE HEADER === -->
+            <VBox class="objectPageHeader">
+                <HBox justifyContent="SpaceBetween" alignItems="End" width="100%">
+                    <VBox class="sapUiMediumMarginEnd" width="70%">
+                        <HBox class="sapUiSmallMarginBottom">
+                            <Text text="{i18n>tagNewRegistration}" class="tagBadge tagNewReg sapUiTinyMarginEnd"/>
+                            <Text text="{i18n>tagDraft}" class="tagBadge tagDraft"/>
+                        </HBox>
+                        <Title text="{/companyName}" level="H1" class="sectionTitle sapUiSmallMarginBottom"/>
+                        <HBox class="sapUiSmallMarginTop" wrap="Wrap">
+                            <VBox class="sapUiMediumMarginEnd">
+                                <Label text="{i18n>applicationId}" class="sectionLabel"/>
+                                <Text text="{/applicationId}" class="textBold"/>
+                            </VBox>
+                            <VBox class="sapUiMediumMarginEnd">
+                                <Label text="{i18n>submittedBy}" class="sectionLabel"/>
+                                <Text text="{/submittedBy}" class="textBold"/>
+                            </VBox>
+                            <VBox>
+                                <Label text="{i18n>lastModified}" class="sectionLabel"/>
+                                <Text text="{/lastModified}" class="textBold"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                    <VBox class="progressBox">
+                        <Label text="{i18n>registrationProgress}" class="sectionLabel"/>
+                        <Title text="{/registrationProgress}%" class="progressValue sapUiTinyMarginTop"/>
+                        <ProgressIndicator percentValue="{/registrationProgress}" showValue="false" state="Information"
+                                           class="sapUiSmallMarginTop" displayAnimation="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- === FORM CONTENT === -->
+            <VBox class="sapUiResponsiveMargin sapUiLargeMarginTop">
+
+                <!-- Section 1: Company Identity -->
+                <VBox class="formIsland">
+                    <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                        <core:Icon src="sap-icon://company-view" class="formIslandIcon sapUiSmallMarginEnd"/>
+                        <Title text="{i18n>companyIdentity}" level="H3" class="formIslandTitle"/>
+                    </HBox>
+                    <l:Grid defaultSpan="L6 M6 S12" hSpacing="2" vSpacing="1">
+                        <VBox>
+                            <Label text="{i18n>companyName}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/companyName}" placeholder="{i18n>companyNamePlaceholder}"
+                                   valueState="{= ${/validationMode} &amp;&amp; ${/validationErrors/companyName} ? 'Error' : 'None' }"
+                                   valueStateText="{i18n>fieldRequired}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>taxId}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/taxId}" placeholder="{i18n>taxIdPlaceholder}"
+                                   valueState="{= ${/validationMode} &amp;&amp; ${/validationErrors/taxId} ? 'Error' : 'None' }"
+                                   valueStateText="{i18n>taxIdInvalid}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>industrySegment}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Select selectedKey="{/industrySegment}" forceSelection="true">
+                                <core:Item key="Professional Services" text="{i18n>optProfessionalServices}"/>
+                                <core:Item key="Manufacturing" text="{i18n>optManufacturing}"/>
+                                <core:Item key="Technology" text="{i18n>optTechnology}"/>
+                                <core:Item key="Logistics" text="{i18n>optLogistics}"/>
+                            </Select>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>website}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/website}" placeholder="{i18n>websitePlaceholder}" />
+                        </VBox>
+                    </l:Grid>
+                </VBox>
+
+                <!-- Section 2: Legal Representation -->
+                <VBox class="formIsland">
+                    <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                        <core:Icon src="sap-icon://official-service" class="formIslandIcon sapUiSmallMarginEnd"/>
+                        <Title text="{i18n>legalRepresentation}" level="H3" class="formIslandTitle"/>
+                    </HBox>
+                    <l:Grid defaultSpan="L6 M6 S12" hSpacing="2" vSpacing="1">
+                        <VBox>
+                            <Label text="{i18n>legalRepName}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/legalRepName}" placeholder="{i18n>legalRepPlaceholder}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>idTypeNumber}" class="formLabel sapUiTinyMarginBottom"/>
+                            <HBox>
+                                <Select selectedKey="{/idType}" class="sapUiTinyMarginEnd" width="50%" autoAdjustWidth="true" forceSelection="true">
+                                    <core:Item key="Passport" text="{i18n>optPassport}"/>
+                                    <core:Item key="National ID" text="{i18n>optNationalId}"/>
+                                </Select>
+                                <Input value="{/idNumber}" placeholder="{i18n>idNumberPlaceholder}" width="200px"/>
+                            </HBox>
+                        </VBox>
+                    </l:Grid>
+                </VBox>
+
+                <!-- Section 3: Address Details -->
+                <VBox class="formIsland sapUiLargeMarginBottom">
+                    <HBox alignItems="Center" class="sapUiMediumMarginBottom">
+                        <core:Icon src="sap-icon://map" class="formIslandIcon sapUiSmallMarginEnd"/>
+                        <Title text="{i18n>addressDetails}" level="H3" class="formIslandTitle"/>
+                    </HBox>
+                    <l:Grid defaultSpan="L4 M6 S12" hSpacing="2" vSpacing="1">
+                        <VBox>
+                            <Label text="{i18n>streetAddress}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/streetAddress}" placeholder="{i18n>streetPlaceholder}"
+                                   valueState="{= ${/validationMode} &amp;&amp; ${/validationErrors/streetAddress} ? 'Error' : 'None' }"
+                                   valueStateText="{i18n>fieldRequired}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>postalCode}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/postalCode}" placeholder="{i18n>postalPlaceholder}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>city}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/city}" placeholder="{i18n>cityPlaceholder}"
+                                   valueState="{= ${/validationMode} &amp;&amp; ${/validationErrors/city} ? 'Error' : 'None' }"
+                                   valueStateText="{i18n>fieldRequired}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>stateRegion}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Input value="{/stateRegion}" placeholder="{i18n>statePlaceholder}"/>
+                        </VBox>
+                        <VBox>
+                            <Label text="{i18n>country}" class="formLabel sapUiTinyMarginBottom"/>
+                            <Select selectedKey="{/country}" forceSelection="true">
+                                <core:Item key="United States" text="{i18n>optUnitedStates}"/>
+                                <core:Item key="Germany" text="{i18n>optGermany}"/>
+                                <core:Item key="Japan" text="{i18n>optJapan}"/>
+                                <core:Item key="Colombia" text="{i18n>optColombia}"/>
+                            </Select>
+                        </VBox>
+                    </l:Grid>
+                </VBox>
+
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar class="footerToolbar">
+                <Label text="{i18n>formGeneralData}" class="footerLabel"/>
+                <ToolbarSpacer/>
+                <Button text="{i18n>cancel}" type="Default" press="onCancel"/>
+                <Button text="{i18n>save}" type="Default"/>
+                <Button text="{i18n>validate}" type="Default" press="onValidate" icon="sap-icon://validate"/>
+                <Button text="{i18n>next}" type="Emphasized" press="onNext" iconFirst="false" icon="sap-icon://navigation-right-arrow"/>
+            </Toolbar>
+        </footer>
+    </Page>
+
+</mvc:View>
